@@ -905,12 +905,6 @@ La licencia permite usar, copiar, modificar, fusionar, publicar, distribuir, sub
 - ✅ Pruebas automatizadas para API y frontend.
 - ✅ Licencia MIT.
 
-### Pendiente de completar en el repositorio
-
-- ⚠️ Configuración de despliegue para producción (Docker, plataforma cloud, CI/CD).
-- ⚠️ Capturas de pantalla de las vistas principales.
-- ⚠️ URL oficial del repositorio remoto.
-
 ---
 
 <p align="center">
