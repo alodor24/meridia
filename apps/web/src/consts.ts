@@ -10,6 +10,10 @@ import Receipt from "@mui/icons-material/Receipt";
 import Wallet from "@mui/icons-material/Wallet";
 import { TooltipItem } from "chart.js";
 
+export const APP_VERSION = "1.0.0";
+
+export const DEV_WEBSITE_URL = "https://alodor.vercel.app/";
+
 export const PATHS = {
   HOME: "/",
   LOGIN: "/login",

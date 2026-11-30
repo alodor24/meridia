@@ -9,14 +9,13 @@ import PersonIcon from "@mui/icons-material/Person";
 import CodeIcon from "@mui/icons-material/Code";
 import OpenInNewIcon from "@mui/icons-material/OpenInNew";
 import { PageHeader } from "@/components/ui/PageHeader";
+import { APP_VERSION, DEV_WEBSITE_URL } from "@/consts";
 import AboutCard from "../components/AboutCard";
 import LogoApp from "@/components/ui/LogoApp";
 import NodeLogo from "@/assets/images/nodejs-icon.svg";
 import ReactLogo from "@/assets/images/reactjs-icon.svg";
 import PostgreLogo from "@/assets/images/postgresql-icon.svg";
 
-const VERSION_APP = "1.0.0";
-const DEV_WEBSITE_URL = "https://alodor.vercel.app/";
 const LOGOS_APPS = [
   {
     label: "React",
@@ -66,7 +65,7 @@ const AboutPage = () => {
               forma sencilla, segura y eficiente, tus finanzas personales.
             </Typography>
             <Chip
-              label={`Versión ${VERSION_APP}`}
+              label={`Versión ${APP_VERSION}`}
               variant="outlined"
               color="primary"
               sx={{ mt: 2, ml: 1, fontWeight: 700 }}
