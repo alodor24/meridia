@@ -116,7 +116,7 @@ Todas las funcionalidades listadas a continuación están implementadas en el c�
 | Reportes           | Reportes mensuales, anuales y personalizados; filtros por cuenta, categoría y tipo; salida en PDF con gráficos o CSV.                                          |
 | Calendario         | Recordatorios puntuales y recurrentes (día, semana, mes o año), estados pendiente/pagado, vencimientos y vista de agenda.                                      |
 | Notificaciones     | Campana interna con recordatorios pendientes de los próximos días y acceso directo al calendario.                                                              |
-| Feedback           | Formulario de sugerencias, comentarios y casos de uso; el mensaje se guarda y se notifica por email al desarrollador cuando SMTP está configurado.             |
+| Feedback           | Formulario de sugerencias, comentarios y casos de uso; el mensaje se guarda y se notifica por email al desarrollador cuando Resend está configurado.           |
 | Experiencia de uso | Tema claro/oscuro persistente, ocultamiento de importes, formato de importes con moneda configurable, navegación protegida y diseño responsive.                |
 
 ### Autenticación y usuarios
@@ -202,7 +202,7 @@ Todas las funcionalidades listadas a continuación están implementadas en el c�
 | CORS               | Control de orígenes permitidos.                           |
 | express-rate-limit | Limitación de peticiones en autenticación y feedback.     |
 | Pino + pino-http   | Logging estructurado.                                     |
-| Nodemailer         | Envío de emails de verificación, recuperación y feedback. |
+| Resend             | Envío de emails de verificación, recuperación y feedback. |
 | PDFKit             | Generación de reportes PDF.                               |
 | tsup               | Build del API y del paquete compartido.                   |
 | tsx                | Ejecución y recarga en desarrollo.                        |
@@ -225,7 +225,7 @@ Todas las funcionalidades listadas a continuación están implementadas en el c�
 | Vitest                  | Pruebas unitarias y de integración.              |
 | Testing Library + jsdom | Pruebas de componentes del frontend.             |
 | Cloudinary              | Almacenamiento de avatares de usuario.           |
-| SMTP                    | Envío de emails transaccionales y de feedback.   |
+| Resend (API HTTP)       | Envío de emails transaccionales y de feedback.   |
 | concurrently            | Ejecución simultánea de API y web en desarrollo. |
 
 ### Infraestructura y despliegue
@@ -448,7 +448,7 @@ Error:
 | npm                 | Necesario para instalar y ejecutar los workspaces.                                            |
 | PostgreSQL          | Las migraciones usan `gen_random_uuid()`, disponible de forma nativa desde PostgreSQL 13.     |
 | `psql` y `createdb` | Solo necesarios si se utiliza `npm run db:create` para crear la base local.                   |
-| SMTP                | Opcional en desarrollo; obligatorio en producción para verificación, recuperación y feedback. |
+| Resend              | Opcional en desarrollo; obligatorio en producción para verificación, recuperación y feedback. |
 | Cloudinary          | Opcional; necesario para habilitar la subida de avatares.                                     |
 
 No se incluye configuración de Docker ni de contenedores en el repositorio.
@@ -533,7 +533,7 @@ npm run dev:web
 
 1. Abrir `http://localhost:5173/register` y crear una cuenta.
 2. Meridia envía un email de verificación.
-3. Si SMTP no está configurado, el enlace de verificación se escribe en los logs del API.
+3. Si Resend no está configurado, el enlace de verificación se escribe en los logs del API.
 4. Verificar el email y luego iniciar sesión en `http://localhost:5173/login`.
 
 ---
@@ -590,20 +590,16 @@ El API busca el archivo `.env` en la raíz del repositorio y valida todas las va
 
 #### Email y verificación
 
-| Variable                               | Obligatoria                             | Valor por defecto              | Descripción                                                   | Ejemplo                          |
-| -------------------------------------- | --------------------------------------- | ------------------------------ | ------------------------------------------------------------- | -------------------------------- |
-| `WEB_APP_URL`                          | No                                      | `http://localhost:5173`        | URL pública del frontend usada en enlaces de email.           | `https://app.example.com`        |
-| `SMTP_HOST`                            | No en desarrollo / **Sí en producción** | —                              | Host SMTP.                                                    | `smtp.example.com`               |
-| `SMTP_PORT`                            | No                                      | `587`                          | Puerto SMTP.                                                  | `587`                            |
-| `SMTP_SECURE`                          | No                                      | `false`                        | Usa conexión SMTP segura.                                     | `false`                          |
-| `SMTP_USER`                            | No                                      | —                              | Usuario SMTP.                                                 | `usuario_smtp`                   |
-| `SMTP_PASS`                            | No                                      | —                              | Contraseña SMTP.                                              | `cambia_esta_contrasena`         |
-| `SMTP_FROM`                            | No en desarrollo / **Sí en producción** | `Meridia <no-reply@localhost>` | Remitente de los emails.                                      | `Meridia <no-reply@example.com>` |
-| `FEEDBACK_TO_EMAIL`                    | No en desarrollo / **Sí en producción** | —                              | Destinatario de los mensajes de feedback.                     | `feedback@example.com`           |
-| `EMAIL_VERIFICATION_TTL_HOURS`         | No                                      | `24`                           | Vigencia del token de verificación, en horas.                 | `24`                             |
-| `VERIFICATION_RESEND_COOLDOWN_SECONDS` | No                                      | `60`                           | Espera mínima entre reenvíos de verificación, en segundos.    | `60`                             |
-| `PASSWORD_RESET_TTL_MINUTES`           | No                                      | `60`                           | Vigencia del token de recuperación, en minutos.               | `60`                             |
-| `PASSWORD_RESET_COOLDOWN_SECONDS`      | No                                      | `60`                           | Espera mínima entre solicitudes de recuperación, en segundos. | `60`                             |
+| Variable                               | Obligatoria                             | Valor por defecto                 | Descripción                                                        | Ejemplo                          |
+| -------------------------------------- | --------------------------------------- | --------------------------------- | ------------------------------------------------------------------ | -------------------------------- |
+| `WEB_APP_URL`                          | No                                      | `http://localhost:5173`           | URL pública del frontend usada en enlaces de email.                | `https://app.example.com`        |
+| `RESEND_API_KEY`                       | No en desarrollo / **Sí en producción** | —                                 | API key de Resend con permiso de envío.                            | `re_xxxxxxxxx`                   |
+| `EMAIL_FROM`                           | No en desarrollo / **Sí en producción** | `Meridia <onboarding@resend.dev>` | Remitente de los emails. Requiere un dominio verificado en Resend. | `Meridia <no-reply@example.com>` |
+| `FEEDBACK_TO_EMAIL`                    | No en desarrollo / **Sí en producción** | —                                 | Destinatario de los mensajes de feedback.                          | `feedback@example.com`           |
+| `EMAIL_VERIFICATION_TTL_HOURS`         | No                                      | `24`                              | Vigencia del token de verificación, en horas.                      | `24`                             |
+| `VERIFICATION_RESEND_COOLDOWN_SECONDS` | No                                      | `60`                              | Espera mínima entre reenvíos de verificación, en segundos.         | `60`                             |
+| `PASSWORD_RESET_TTL_MINUTES`           | No                                      | `60`                              | Vigencia del token de recuperación, en minutos.                    | `60`                             |
+| `PASSWORD_RESET_COOLDOWN_SECONDS`      | No                                      | `60`                              | Espera mínima entre solicitudes de recuperación, en segundos.      | `60`                             |
 
 #### Ejemplo mínimo para desarrollo
 
@@ -625,6 +621,9 @@ COOKIE_NAME=meridia_refresh
 COOKIE_DOMAIN=.localhost
 
 WEB_APP_URL=http://localhost:5173
+RESEND_API_KEY=
+EMAIL_FROM=Meridia <no-reply@localhost>
+FEEDBACK_TO_EMAIL=feedback@example.com
 ```
 
 > Los valores anteriores son ejemplos ficticios. No usar secretos reales en documentación ni en el repositorio.
@@ -829,13 +828,25 @@ npm run preview -w @meridia/web
 - Configurar `CORS_ORIGIN` con el o los orígenes exactos del frontend.
 - Configurar `COOKIE_SECURE=true` y ajustar `COOKIE_SAME_SITE`/`COOKIE_DOMAIN` según la topología de dominios.
 - Definir `WEB_APP_URL` con la URL pública del frontend para los enlaces de email.
-- Configurar `SMTP_HOST`, `SMTP_FROM` y `FEEDBACK_TO_EMAIL`; son obligatorios en producción.
+- Configurar `RESEND_API_KEY`, `EMAIL_FROM` y `FEEDBACK_TO_EMAIL`; son obligatorios en producción.
 - Configurar Cloudinary si se desea habilitar la gestión de avatares.
 - Configurar `VITE_API_URL` con la URL pública del API si frontend y API se sirven en orígenes distintos; se incorpora en tiempo de build.
 - Ejecutar las migraciones antes del arranque del API.
 - Verificar `GET /health` después del despliegue.
 
-> En producción, la validación de variables de entorno exige `SMTP_HOST`, `SMTP_FROM` y `FEEDBACK_TO_EMAIL`. Si frontend y API se alojan en dominios distintos, revisar la configuración de cookies y CORS.
+> En producción, la validación de variables de entorno exige `RESEND_API_KEY`, `EMAIL_FROM` y `FEEDBACK_TO_EMAIL`. Si frontend y API se alojan en dominios distintos, revisar la configuración de cookies y CORS.
+
+### Configurar Resend
+
+Meridia envía los emails transaccionales con la API HTTP de Resend. No usa SMTP, por lo que funciona en cualquier plan de Railway (los planes Free, Trial y Hobby bloquean SMTP saliente).
+
+1. Verificar el dominio en [Resend → Domains](https://resend.com/domains). Si el DNS está en Vercel, usar **Auto Configure**.
+2. Crear una API key con permiso de envío en [Resend → API Keys](https://resend.com/api-keys).
+3. Cargar `RESEND_API_KEY`, `EMAIL_FROM` y `FEEDBACK_TO_EMAIL` en las variables de entorno del API.
+4. Usar en `EMAIL_FROM` una dirección del dominio verificado, por ejemplo `Meridia <no-reply@example.com>`.
+5. Probar un registro y revisar **Resend → Emails** y los logs del API.
+
+> `onboarding@resend.dev` es un remitente de prueba: solo entrega al email dueño de la cuenta de Resend. No usarlo en producción.
 
 ---
 
@@ -900,7 +911,7 @@ La licencia permite usar, copiar, modificar, fusionar, publicar, distribuir, sub
 - ✅ Analítica anual y trimestral.
 - ✅ Reportes PDF y CSV.
 - ✅ Calendario de recordatorios recurrentes y notificaciones internas.
-- ✅ Formulario de feedback con notificación por email cuando SMTP está configurado.
+- ✅ Formulario de feedback con notificación por email cuando Resend está configurado.
 - ✅ Tema claro/oscuro y diseño responsive.
 - ✅ Pruebas automatizadas para API y frontend.
 - ✅ Licencia MIT.

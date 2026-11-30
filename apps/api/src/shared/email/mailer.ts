@@ -1,4 +1,4 @@
-import nodemailer from 'nodemailer';
+import { Resend } from 'resend';
 import { FEEDBACK_TYPE_LABELS, type FeedbackType } from '@meridia/shared';
 import { env } from '../../config/env';
 import { logger } from '../logger';
@@ -40,7 +40,7 @@ export interface SentEmail {
 
 const outbox: SentEmail[] = [];
 
-let transporter: ReturnType<typeof nodemailer.createTransport> | null = null;
+let resend: Resend | null = null;
 
 const escapeHtml = (value: string): string =>
   value
@@ -50,24 +50,15 @@ const escapeHtml = (value: string): string =>
     .replaceAll('"', '&quot;')
     .replaceAll("'", '&#39;');
 
-const getFrom = (): string => env.SMTP_FROM || 'Meridia <no-reply@localhost>';
+const getFrom = (): string =>
+  env.EMAIL_FROM || 'Meridia <onboarding@resend.dev>';
 
-const getTransporter = (): ReturnType<typeof nodemailer.createTransport> => {
-  if (!transporter) {
-    const auth =
-      env.SMTP_USER && env.SMTP_PASS
-        ? { user: env.SMTP_USER, pass: env.SMTP_PASS }
-        : undefined;
-
-    transporter = nodemailer.createTransport({
-      host: env.SMTP_HOST,
-      port: env.SMTP_PORT,
-      secure: env.SMTP_SECURE,
-      ...(auth ? { auth } : {}),
-    });
+const getResend = (apiKey: string): Resend => {
+  if (!resend) {
+    resend = new Resend(apiKey);
   }
 
-  return transporter;
+  return resend;
 };
 
 interface EmailLayoutInput {
@@ -176,16 +167,16 @@ const deliverEmail = async ({
     return;
   }
 
-  if (!env.SMTP_HOST) {
+  if (!env.RESEND_API_KEY) {
     logger.info(
       { email: to, url },
-      `SMTP no configurado; contenido de ${logDescription} disponible en el log`,
+      `Resend no configurado; contenido de ${logDescription} disponible en el log`,
     );
     return;
   }
 
   try {
-    await getTransporter().sendMail({
+    const { data, error } = await getResend(env.RESEND_API_KEY).emails.send({
       from: getFrom(),
       to,
       subject,
@@ -193,10 +184,23 @@ const deliverEmail = async ({
       html,
       ...(replyTo ? { replyTo } : {}),
     });
+
+    if (error) {
+      logger.error(
+        { resendError: error, email: to, kind },
+        `No se pudo enviar el email de ${logDescription}`,
+      );
+      return;
+    }
+
+    logger.info(
+      { emailId: data?.id, email: to, kind },
+      `Email de ${logDescription} enviado`,
+    );
   } catch (error) {
     logger.error(
-      { err: error, email: to },
-      `No se pudo enviar el email de ${logDescription}`,
+      { err: error, email: to, kind },
+      `Error de red al enviar el email de ${logDescription}`,
     );
   }
 };

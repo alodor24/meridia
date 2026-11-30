@@ -30,12 +30,8 @@ const envSchema = z
     CLOUDINARY_API_KEY: z.string().trim().optional(),
     CLOUDINARY_API_SECRET: z.string().trim().optional(),
     WEB_APP_URL: z.string().url().default("http://localhost:5173"),
-    SMTP_HOST: z.string().trim().optional(),
-    SMTP_PORT: z.coerce.number().int().positive().default(587),
-    SMTP_SECURE: booleanFromString.default(false),
-    SMTP_USER: z.string().trim().optional(),
-    SMTP_PASS: z.string().optional(),
-    SMTP_FROM: z.string().trim().optional(),
+    RESEND_API_KEY: z.string().trim().optional(),
+    EMAIL_FROM: z.string().trim().optional(),
     FEEDBACK_TO_EMAIL: z
       .string()
       .trim()
@@ -75,18 +71,18 @@ const envSchema = z
   .superRefine((data, ctx) => {
     if (data.NODE_ENV !== "production") return;
 
-    if (!data.SMTP_HOST) {
+    if (!data.RESEND_API_KEY) {
       ctx.addIssue({
         code: "custom",
-        path: ["SMTP_HOST"],
-        message: "SMTP_HOST es requerido en producción",
+        path: ["RESEND_API_KEY"],
+        message: "RESEND_API_KEY es requerido en producción",
       });
     }
-    if (!data.SMTP_FROM) {
+    if (!data.EMAIL_FROM) {
       ctx.addIssue({
         code: "custom",
-        path: ["SMTP_FROM"],
-        message: "SMTP_FROM es requerido en producción",
+        path: ["EMAIL_FROM"],
+        message: "EMAIL_FROM es requerido en producción",
       });
     }
     if (!data.FEEDBACK_TO_EMAIL) {
