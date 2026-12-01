@@ -41,8 +41,12 @@ export const PageHeader = ({
       {(secondaryAction || (actionLabel && onAction)) && (
         <Stack
           direction="row"
-          spacing={1}
-          sx={{ alignItems: "center", flexWrap: "wrap" }}>
+          sx={{
+            alignItems: "right",
+            justifyContent: "flex-start",
+            flexWrap: "wrap",
+            gap: 1,
+          }}>
           {secondaryAction}
           {actionLabel && onAction && (
             <CustomButtom onAction={onAction}>{actionLabel}</CustomButtom>
