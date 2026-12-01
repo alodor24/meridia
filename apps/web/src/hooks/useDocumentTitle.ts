@@ -1,8 +1,8 @@
 import { useEffect } from "react";
-import useNotificationsBell from "@/features/notifications/hooks/useNotificationsBell";
+import { useNotificationsCount } from "@/features/notifications/context/NotificationsCountContext";
 
 export const useDocumentTitle = (title: string): void => {
-  const { total } = useNotificationsBell();
+  const total = useNotificationsCount();
   const notificationPrefix = total > 0 ? `(${total}) ` : "";
 
   useEffect(() => {

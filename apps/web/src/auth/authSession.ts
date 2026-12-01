@@ -6,6 +6,7 @@ import {
   isHandlingUnauthorized,
   startHandlingUnauthorized,
 } from "./authSessionState";
+import { isPrivateRoute } from "./routing";
 
 tokenManager.setOnUnauthorized(() => {
   if (isHandlingUnauthorized()) return;
@@ -15,7 +16,9 @@ tokenManager.setOnUnauthorized(() => {
   tokenManager.clear();
   queryClient.clear();
 
-  if (router.state.location.pathname !== PATHS.LOGIN) {
+  const { pathname } = router.state.location;
+
+  if (isPrivateRoute(pathname) && pathname !== PATHS.LOGIN) {
     void router.navigate({
       to: PATHS.LOGIN,
       replace: true,
