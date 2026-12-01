@@ -21,6 +21,7 @@ const DrawerContent = () => {
   const themeMode = useUiStore((s) => s.themeMode);
   const toggleTheme = useUiStore((s) => s.toggleTheme);
   const drawerCollapsed = useUiStore((s) => s.drawerCollapsed);
+  const toggleDrawer = useUiStore((s) => s.toggleDrawer);
 
   const collapsed = isDesktop && drawerCollapsed;
   const themeToggleLabel =
@@ -58,7 +59,8 @@ const DrawerContent = () => {
               to={item.to}
               selected={active}
               aria-label={item.label}
-              sx={itemSx}>
+              sx={itemSx}
+              onClick={toggleDrawer}>
               <ListItemIcon sx={iconSx}>
                 <Icon fontSize="small" />
               </ListItemIcon>
