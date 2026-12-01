@@ -45,7 +45,7 @@ const NavbarApp = () => {
             gap: 1,
             py: 1,
           }}>
-          <LogoApp />
+          <LogoApp width={120} />
           <CollapsibleButton />
         </Box>
 
