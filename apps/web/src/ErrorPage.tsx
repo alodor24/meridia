@@ -5,8 +5,16 @@ import Typography from "@mui/material/Typography";
 import { Link } from "@tanstack/react-router";
 import { PATHS } from "./consts";
 import ErrorImage from "@/assets/images/errorImage.webp";
+import { useCurrentUser } from "@/features/auth/hooks/useCurrentUser";
 
 const ErrorPage = () => {
+  const { data: user } = useCurrentUser();
+  const isAuthenticated = Boolean(user);
+  const destination = isAuthenticated ? PATHS.DASHBOARD : PATHS.HOME;
+  const buttonLabel = isAuthenticated
+    ? "Ir al dashboard"
+    : "Volver a la página principal";
+
   return (
     <Box
       sx={{
@@ -46,10 +54,10 @@ const ErrorPage = () => {
           </Typography>
           <Button
             component={Link}
-            to={PATHS.HOME}
+            to={destination}
             variant="outlined"
             color="secondary">
-            Volver a la página principal
+            {buttonLabel}
           </Button>
         </Box>
       </Container>
