@@ -14,6 +14,7 @@
 </p>
 
 <p align="center">
+  <a href="https://www.meridiafinanzas.com/"><img src="https://img.shields.io/badge/Sitio_web-www.meridiafinanzas.com-2e7d32.svg" alt="Sitio web" /></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/Licencia-MIT-yellow.svg" alt="Licencia: MIT" /></a>
 </p>
 
@@ -786,6 +787,10 @@ npm run typecheck -w @meridia/web
 ## Despliegue
 
 El repositorio no contiene una configuración de despliegue verificable para una plataforma específica. Esta sección documenta el proceso de build y los requisitos que se desprenden del código.
+
+### Sitio en producción
+
+La aplicación está publicada en [https://www.meridiafinanzas.com/](https://www.meridiafinanzas.com/).
 
 ### Build de producción
 
