@@ -11,6 +11,7 @@ import { DesktopDatePicker } from "@mui/x-date-pickers/DesktopDatePicker";
 import { format as dateFnsFormat, parseISO } from "date-fns";
 import { Filters } from "../hooks/useGetDataByFilter";
 import { Account, Category } from "@meridia/shared";
+import Typography from "@mui/material/Typography";
 
 interface TransactionFilterProps {
   filters: Filters;
@@ -31,7 +32,11 @@ const TransactionFilter = ({
 }: TransactionFilterProps) => {
   return (
     <Card sx={{ mb: 2, boxShadow: SHADOW }}>
-      <CardContent sx={{ pt: 3 }}>
+      <CardContent sx={{ pt: 2 }}>
+        <Typography variant="subtitle2" sx={{ mb: 1.5, fontWeight: 600 }}>
+          Filtros
+        </Typography>
+
         <Stack
           direction={{ xs: "column", md: "row" }}
           spacing={1.5}
