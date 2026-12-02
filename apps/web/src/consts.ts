@@ -68,7 +68,7 @@ export const ENDPOINT_ROUTES = {
 export const NAV_LINKS = [
   { label: "Inicio", to: PATHS.HOME },
   { label: "Iniciar sesión", to: PATHS.LOGIN },
-  { label: "Crear cuenta", to: PATHS.REGISTER },
+  { label: "Registrate", to: PATHS.REGISTER },
 ];
 
 export const NAV_ITEMS = [
