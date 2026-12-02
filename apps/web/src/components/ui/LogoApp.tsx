@@ -14,6 +14,9 @@ const LogoApp = ({ width = 120 }: LogoAppProps) => {
       src={themeMode === "light" ? LogoLight : LogoDark}
       alt="Logo"
       width={width}
+      style={{
+        marginLeft: -12,
+      }}
     />
   );
 };
