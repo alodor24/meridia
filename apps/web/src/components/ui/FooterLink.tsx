@@ -1,9 +1,9 @@
 import { ReactNode } from "react";
 import { PATHS } from "@/consts";
 import ArrowForwardRoundedIcon from "@mui/icons-material/ArrowForwardRounded";
-import { useTheme } from "@mui/material/styles";
 import MuiLink from "@mui/material/Link";
 import { Link as RouterLink } from "@tanstack/react-router";
+import useAccent from "@/hooks/useAccent";
 
 type AppPath = (typeof PATHS)[keyof typeof PATHS];
 
@@ -14,11 +14,7 @@ interface FooterLinkProps {
 }
 
 const FooterLink = ({ to, active = false, children }: FooterLinkProps) => {
-  const theme = useTheme();
-  const accent =
-    theme.palette.mode === "light"
-      ? theme.palette.primary.main
-      : theme.palette.secondary.main;
+  const { accent } = useAccent();
 
   return (
     <MuiLink
