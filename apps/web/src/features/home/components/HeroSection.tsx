@@ -243,7 +243,7 @@ const HeroSection = () => {
                     transform: "translateX(4px)",
                   },
                 }}>
-                Crear cuenta
+                Registrate
               </Button>
 
               <Button
@@ -257,7 +257,7 @@ const HeroSection = () => {
                   textTransform: "none",
                   color: "text.primary",
                 }}>
-                Ya tengo cuenta
+                Iniciar sesión
               </Button>
             </Stack>
 

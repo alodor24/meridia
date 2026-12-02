@@ -17,7 +17,7 @@ const callouts = [
     icon: AccountBalanceWalletRoundedIcon,
     title: "Balance consolidado",
     description:
-      "Todas tus cuentas y monedas reunidas en una cifra que sí significa algo.",
+      "Todas tus cuentas reunidas en una cifra que sí significa algo.",
   },
   {
     icon: CategoryRoundedIcon,

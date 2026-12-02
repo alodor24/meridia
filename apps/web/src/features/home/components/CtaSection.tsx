@@ -7,6 +7,7 @@ import { keyframes } from "@mui/material/styles";
 import ArrowForwardRoundedIcon from "@mui/icons-material/ArrowForwardRounded";
 import { Link } from "@tanstack/react-router";
 import Reveal from "./Reveal";
+import { PATHS } from "@/consts";
 
 const spin = keyframes`
   from { transform: rotate(0deg); }
@@ -91,7 +92,6 @@ const CtaSection = () => {
                   fontSize: 11,
                   fontWeight: 700,
                   letterSpacing: "0.22em",
-                  color: "#c6ff5e",
                   mb: 1.5,
                 }}>
                 EMPIEZA HOY
@@ -125,14 +125,12 @@ const CtaSection = () => {
                 sx={{ alignItems: "center", justifyContent: "center", mt: 4 }}>
                 <Button
                   component={Link}
-                  to="/register"
+                  to={PATHS.REGISTER}
                   size="large"
                   endIcon={<ArrowForwardRoundedIcon />}
                   sx={{
-                    px: 3,
-                    py: 1.35,
-                    fontSize: 16,
-                    fontWeight: 800,
+                    px: 4,
+                    py: 1.5,
                     textTransform: "none",
                     color: "#06101f",
                     bgcolor: "#fff",
@@ -144,18 +142,16 @@ const CtaSection = () => {
                       transform: "translateX(4px)",
                     },
                   }}>
-                  Crear cuenta
+                  Registrate
                 </Button>
                 <Button
                   component={Link}
-                  to="/login"
+                  to={PATHS.LOGIN}
                   size="large"
                   variant="outlined"
                   sx={{
-                    px: 3,
-                    py: 1.35,
-                    fontSize: 16,
-                    fontWeight: 700,
+                    px: 4,
+                    py: 1.5,
                     textTransform: "none",
                     color: "#fff",
                     borderColor: "rgba(255,255,255,0.38)",

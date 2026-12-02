@@ -176,7 +176,7 @@ const Footer = () => {
                 <FooterLink
                   to={PATHS.REGISTER}
                   active={pathname === PATHS.REGISTER}>
-                  Crear cuenta
+                  Registrate
                 </FooterLink>
               </Stack>
             </Box>
