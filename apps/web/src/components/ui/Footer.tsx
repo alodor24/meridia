@@ -13,14 +13,13 @@ import { APP_VERSION, DEV_WEBSITE_URL, PATHS } from "@/consts";
 import LogoApp from "./LogoApp";
 import FooterLink from "./FooterLink";
 import ScrollToTop from "./ScrollToTop";
+import useAccent from "@/hooks/useAccent";
 
 const Footer = () => {
   const theme = useTheme();
   const { pathname } = useLocation();
+  const { accent } = useAccent();
   const isLight = theme.palette.mode === "light";
-  const accent = isLight
-    ? theme.palette.primary.main
-    : theme.palette.secondary.main;
   const year = new Date().getFullYear();
 
   const labelSx = {
