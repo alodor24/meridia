@@ -62,7 +62,10 @@ const ActionTable = <T,>({ data, actions }: ActionTableProps<T>) => {
                 }}
                 sx={{ borderRadius: 1, px: 1.5, py: 1.3 }}>
                 <ListItemIcon>
-                  <Icon fontSize="small" color={action.color} />
+                  <Icon
+                    fontSize="small"
+                    color={action.color === "error" ? "error" : "inherit"}
+                  />
                 </ListItemIcon>
                 {action.label}
               </MenuItem>
