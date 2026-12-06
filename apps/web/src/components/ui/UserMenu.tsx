@@ -90,7 +90,7 @@ const UserMenu = ({ user, isLoading }: UserMenuProps) => {
             onClick={handleLogout}
             sx={{ borderRadius: 1, width: 200, p: 1.5 }}>
             <ListItemIcon>
-              <LogoutIcon fontSize="small" color="secondary" />
+              <LogoutIcon fontSize="small" color="error" />
             </ListItemIcon>
             Cerrar sesión
           </MenuItem>
