@@ -43,7 +43,7 @@ const AboutPage = () => {
       <Grid container spacing={2} sx={{ mt: 2 }}>
         <Grid size={{ xs: 12 }}>
           <AboutCard>
-            <Box sx={{ mt: -1, ml: -1 }}>
+            <Box sx={{ mt: -1 }}>
               <LogoApp width={220} />
             </Box>
             <Typography
