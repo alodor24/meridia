@@ -16,6 +16,7 @@ import AnalyticsByCategory from "../components/AnalyticsByCategory";
 import useAmountVisibility from "@/hooks/useAmountVisibility";
 import MonthSummary from "../components/MonthSummary";
 import useGetUserCurrency from "@/hooks/useGetUserCurrency";
+import NewTransactionFab from "@/features/transactions/components/NewTransactionFab";
 import useDashboard from "../hooks/useDashboard";
 
 const DashboardPage = () => {
@@ -135,6 +136,8 @@ const DashboardPage = () => {
               />
             </Grid>
           </Grid>
+
+          <NewTransactionFab />
         </>
       )}
     </>

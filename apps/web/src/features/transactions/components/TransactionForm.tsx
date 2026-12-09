@@ -22,6 +22,7 @@ import {
 import { toApiError } from "@/services/api/errors";
 import { useCreateTransaction } from "../hooks/useCreateTransaction";
 import { useUpdateTransaction } from "../hooks/useUpdateTransaction";
+import Alert from "@mui/material/Alert";
 
 interface FormValues {
   accountId: string;
@@ -52,6 +53,8 @@ const TransactionForm = ({
     useCreateTransaction();
   const { mutateAsync: updateTransaction, isPending: isUpdating } =
     useUpdateTransaction();
+
+  const hasAnyAccount = Boolean(accounts.length > 0);
 
   const initialValues: FormValues = transaction
     ? {
@@ -111,6 +114,13 @@ const TransactionForm = ({
         return (
           <Form>
             <DialogContent>
+              {!hasAnyAccount && (
+                <Alert severity="info" sx={{ mb: 2 }}>
+                  Necesitas una cuenta de efectivo, banco o billetera con saldo
+                  disponible.
+                </Alert>
+              )}
+
               <ToggleButtonGroup
                 exclusive
                 fullWidth

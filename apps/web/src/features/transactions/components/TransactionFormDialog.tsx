@@ -8,7 +8,7 @@ import Stack from "@mui/material/Stack";
 import Avatar from "@mui/material/Avatar";
 import ReceiptIcon from "@mui/icons-material/Receipt";
 
-export interface TransactionFormDialogProps {
+interface TransactionFormDialogProps {
   open: boolean;
   transaction: Transaction | null;
   accounts: Account[];
@@ -17,7 +17,7 @@ export interface TransactionFormDialogProps {
   onSaved: () => void;
 }
 
-export const TransactionFormDialog = ({
+const TransactionFormDialog = ({
   open,
   transaction,
   accounts,
@@ -59,3 +59,5 @@ export const TransactionFormDialog = ({
     </Dialog>
   );
 };
+
+export default TransactionFormDialog;

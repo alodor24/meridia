@@ -4,7 +4,7 @@ import { ConfirmDialog } from "@/components/ui/ConfirmDialog";
 import { LoadingState, ErrorState, EmptyState } from "@/components/ui/States";
 import { useDocumentTitle } from "@/hooks/useDocumentTitle";
 import { useUiStore } from "@/stores/uiStore";
-import { TransactionFormDialog } from "../components/TransactionFormDialog";
+import TransactionFormDialog from "../components/TransactionFormDialog";
 import TransactionTable from "../components/TransactionTable";
 import useGetDataByFilter from "../hooks/useGetDataByFilter";
 import TransactionFilter from "../components/TransactionFilter";
