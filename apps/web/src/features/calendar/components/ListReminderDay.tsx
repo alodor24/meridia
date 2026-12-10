@@ -168,7 +168,7 @@ const ListReminderDay = ({
             },
           },
         }}>
-        <Box sx={{ px: 2, py: 1 }}>
+        <Box sx={{ px: 1, py: 0 }}>
           <MenuItem
             sx={{ borderRadius: 1 }}
             onClick={() => runMenuAction(onEditOccurrence)}>
