@@ -8,11 +8,13 @@ const globalStyles = {
     height: "0.4rem",
   },
   "::-webkit-scrollbar-thumb": {
-    backgroundColor: "#90a4ae",
+    background: "#bbb",
     borderRadius: "5rem",
   },
   "::-webkit-scrollbar-thumb:hover": {
-    backgroundColor: "#42a5f5",
+    background:
+      "linear-gradient(135deg, rgb(66, 165, 245) 0%, rgb(0, 80, 222) 100%)",
+    borderRadius: "5rem",
   },
   "::selection": {
     backgroundColor: "#42a5f5",
