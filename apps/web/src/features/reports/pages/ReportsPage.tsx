@@ -15,6 +15,8 @@ import { SHADOW } from "@/theme/globalStyles";
 import ReportFilters from "../components/ReportFilters";
 import ReportPeriodSelector from "../components/ReportPeriodSelector";
 import useReports from "../hooks/useReports";
+import TuneIcon from "@mui/icons-material/Tune";
+import CalendarMonthIcon from "@mui/icons-material/CalendarMonth";
 
 const ReportsPage = () => {
   useDocumentTitle("Reportes");
@@ -43,7 +45,15 @@ const ReportsPage = () => {
         <CardContent sx={{ p: 3 }}>
           <Stack spacing={3}>
             <Box>
-              <Typography variant="subtitle2" sx={{ mb: 1.5, fontWeight: 600 }}>
+              <Typography
+                variant="subtitle2"
+                sx={{
+                  mb: 1.5,
+                  fontWeight: 600,
+                  display: "flex",
+                  alignItems: "center",
+                }}>
+                <CalendarMonthIcon fontSize="small" sx={{ mr: 1 }} />
                 Período
               </Typography>
               <ReportPeriodSelector
@@ -56,7 +66,15 @@ const ReportsPage = () => {
             <Divider />
 
             <Box>
-              <Typography variant="subtitle2" sx={{ mb: 1.5, fontWeight: 600 }}>
+              <Typography
+                variant="subtitle2"
+                sx={{
+                  mb: 1.5,
+                  fontWeight: 600,
+                  display: "flex",
+                  alignItems: "center",
+                }}>
+                <TuneIcon fontSize="small" sx={{ mr: 1 }} />
                 Filtros
               </Typography>
               <ReportFilters

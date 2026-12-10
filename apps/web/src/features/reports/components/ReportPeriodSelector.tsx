@@ -27,6 +27,7 @@ const ReportPeriodSelector = ({
         exclusive
         size="small"
         value={selection.period}
+        color="primary"
         onChange={(_event, value: ReportPeriodKind | null) => {
           if (value) onChange({ period: value });
         }}
