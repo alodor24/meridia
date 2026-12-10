@@ -33,6 +33,10 @@ const DrawerContent = () => {
     justifyContent: collapsed ? "center" : "flex-start",
     px: collapsed ? 1.5 : 0,
     minHeight: 48,
+    "&.Mui-selected": {
+      borderLeft: 3,
+      borderLeftColor: "secondary.main",
+    },
   };
 
   const iconSx = {
@@ -47,7 +51,7 @@ const DrawerContent = () => {
       <List
         component="nav"
         aria-label="Navegación principal"
-        sx={{ flexGrow: 1, pt: 1.5 }}>
+        sx={{ flexGrow: 1, pt: 2.5 }}>
         {NAV_ITEMS.map((item) => {
           const active = pathname.startsWith(item.to);
           const Icon = item.icon;
