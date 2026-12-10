@@ -13,6 +13,7 @@ import { formatCurrency } from "@/utils/format";
 import { RecentTransactions } from "../components/RecentTransactions";
 import { MonthSwitcher } from "../components/MonthSwitcher";
 import AnalyticsByCategory from "../components/AnalyticsByCategory";
+import AccountsOverview from "../components/AccountsOverview";
 import useAmountVisibility from "@/hooks/useAmountVisibility";
 import MonthSummary from "../components/MonthSummary";
 import useGetUserCurrency from "@/hooks/useGetUserCurrency";
@@ -115,6 +116,10 @@ const DashboardPage = () => {
                 amountVisibility={isVisible}
                 toggleAmountVisibility={toggleVisibility}
               />
+            </Grid>
+
+            <Grid size={{ xs: 12 }}>
+              <AccountsOverview amountVisible={isVisible} />
             </Grid>
 
             <Grid size={{ xs: 12, md: 6 }}>
