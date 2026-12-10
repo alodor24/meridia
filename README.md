@@ -10,7 +10,7 @@
 </p>
 
 <p align="center">
-  Versión 1.0.0 · Monorepo TypeScript · Interfaz en español
+  Versión 1.1.0 · Monorepo TypeScript · Interfaz en español
 </p>
 
 <p align="center">
@@ -60,7 +60,7 @@ La aplicación está construida como un monorepo con un frontend en React, un AP
 | Aspecto               | Detalle                               |
 | --------------------- | ------------------------------------- |
 | Nombre                | Meridia                               |
-| Versión               | 1.0.0                                 |
+| Versión               | 1.1.0                                 |
 | Tipo                  | Aplicación web full-stack             |
 | Idioma de la interfaz | Español                               |
 | Moneda                | Configurable por usuario y por cuenta |
@@ -891,7 +891,7 @@ Ejemplo de referencia una vez añadidas las imágenes:
 Ingeniero de Software
 
 - Sitio web: [https://alodor.vercel.app/](https://alodor.vercel.app/)
-- Proyecto: Meridia, versión 1.0.0
+- Proyecto: Meridia, versión 1.1.0
 
 ### Licencia
 
