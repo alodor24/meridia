@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import type { Account } from "@meridia/shared";
+import type { Account, AccountType } from "@meridia/shared";
 import {
   getDestinationAccounts,
   getInitialTransferValues,
@@ -37,37 +37,32 @@ const destination = createAccount({
 });
 
 describe("isTransferableAccount", () => {
-  it("acepta efectivo, banco, billetera y ahorro", () => {
+  it("acepta efectivo, banco y billetera", () => {
     expect(isTransferableAccount(createAccount({ type: "cash" }))).toBe(true);
     expect(isTransferableAccount(createAccount({ type: "bank" }))).toBe(true);
     expect(isTransferableAccount(createAccount({ type: "wallet" }))).toBe(true);
-    expect(isTransferableAccount(createAccount({ type: "savings" }))).toBe(
-      true,
-    );
   });
 
-  it("rechaza cuentas no transferibles", () => {
-    expect(isTransferableAccount(createAccount({ type: "credit_card" }))).toBe(
-      false,
-    );
-    expect(isTransferableAccount(createAccount({ type: "investment" }))).toBe(
-      false,
-    );
+  it("rechaza tipos de cuenta desconocidos", () => {
+    expect(
+      isTransferableAccount(createAccount({ type: "credit_card" as AccountType })),
+    ).toBe(false);
+    expect(
+      isTransferableAccount(createAccount({ type: "savings" as AccountType })),
+    ).toBe(false);
+    expect(
+      isTransferableAccount(createAccount({ type: "investment" as AccountType })),
+    ).toBe(false);
   });
 });
 
 describe("getSourceAccounts", () => {
-  it("filtra cuentas no transferibles y sin saldo", () => {
+  it("filtra cuentas sin saldo", () => {
     const accounts = [
       source,
       createAccount({
         id: "empty" as Account["id"],
         balance: 0,
-      }),
-      createAccount({
-        id: "card" as Account["id"],
-        type: "credit_card",
-        balance: 500,
       }),
       createAccount({
         id: "cash" as Account["id"],
@@ -84,17 +79,13 @@ describe("getSourceAccounts", () => {
 });
 
 describe("getDestinationAccounts", () => {
-  it("excluye el origen, cuentas no transferibles y otras monedas", () => {
+  it("excluye el origen y otras monedas", () => {
     const accounts = [
       source,
       destination,
       createAccount({
         id: "usd" as Account["id"],
         currency: "USD",
-      }),
-      createAccount({
-        id: "card" as Account["id"],
-        type: "credit_card",
       }),
     ];
 

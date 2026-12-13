@@ -42,7 +42,7 @@ export const createTransferWithinTransaction = async (
 
   if (!isTransferable(fromAccount.type) || !isTransferable(toAccount.type)) {
     throw new ValidationError(
-      'Solo puedes transferir entre cuentas de efectivo, banco, billetera o ahorro.',
+      'Solo puedes transferir entre cuentas de efectivo, banco o billetera virtual.',
     );
   }
 

@@ -142,9 +142,9 @@ describe('POST /api/transfers', () => {
     expect(response.body.error.message).toContain('misma moneda');
   });
 
-  it('permite transferir a una cuenta de ahorro', async () => {
+  it('permite transferir a una cuenta de efectivo', async () => {
     const { agent, sourceId, destinationId } = await setupAccounts(app, {
-      type: 'savings',
+      type: 'cash',
     });
 
     const response = await createTransfer(agent, sourceId, destinationId);
@@ -156,17 +156,6 @@ describe('POST /api/transfers', () => {
       (account: { id: string }) => account.id === destinationId,
     );
     expect(destination.balance).toBe(250);
-  });
-
-  it('rechaza cuentas que no son efectivo, banco, billetera o ahorro', async () => {
-    const { agent, sourceId, destinationId } = await setupAccounts(app, {
-      type: 'credit_card',
-    });
-
-    const response = await createTransfer(agent, sourceId, destinationId);
-
-    expect(response.status).toBe(400);
-    expect(response.body.error.message).toContain('ahorro');
   });
 
   it('rechaza saldo insuficiente', async () => {

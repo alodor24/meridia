@@ -44,6 +44,14 @@ describe('POST /api/accounts', () => {
     const response = await agent.post('/api/accounts').send({ name: 'Cuenta', type: 'bank', currency: 'argentinos' });
     expect(response.status).toBe(400);
   });
+
+  it.each(['credit_card', 'savings', 'investment'])('rechaza el tipo de cuenta eliminado %s', async (type) => {
+    const { agent } = await registerAndLogin(app);
+
+    const response = await agent.post('/api/accounts').send({ name: 'Cuenta', type, currency: 'ARS' });
+    expect(response.status).toBe(400);
+    expect(response.body.error.code).toBe('VALIDATION_ERROR');
+  });
 });
 
 describe('PATCH /api/accounts/:id', () => {
@@ -65,9 +73,9 @@ describe('PATCH /api/accounts/:id', () => {
 
     const response = await agent
       .patch(`/api/accounts/${id}`)
-      .send({ type: 'savings', currency: 'USD' });
+      .send({ type: 'wallet', currency: 'USD' });
     expect(response.status).toBe(200);
-    expect(response.body.data.account.type).toBe('savings');
+    expect(response.body.data.account.type).toBe('wallet');
     expect(response.body.data.account.currency).toBe('USD');
   });
 

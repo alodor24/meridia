@@ -108,7 +108,7 @@ Todas las funcionalidades listadas a continuación están implementadas en el c�
 | ------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Autenticación      | Registro con nombre, email, contraseña, país y moneda; verificación de email; login; refresh de sesión; logout; recuperación y restablecimiento de contraseña. |
 | Perfil             | Edición del nombre y carga de avatar mediante Cloudinary, con recorte, conversión a WebP y validación de tamaño.                                               |
-| Cuentas            | Creación, edición, consulta y eliminación de cuentas de tipos efectivo, banco, tarjeta de crédito, ahorro, inversión y billetera virtual.                      |
+| Cuentas            | Creación, edición, consulta y eliminación de cuentas de tipos efectivo, banco y billetera virtual.                                                              |
 | Transferencias     | Transferencias de saldo entre cuentas compatibles, con validación de moneda y saldo disponible, e historial de operaciones.                                    |
 | Categorías         | Categorías de ingreso y gasto con color e ícono; categorías iniciales creadas automáticamente al verificar el email.                                           |
 | Movimientos        | Registro de ingresos y gastos con cuenta, categoría, monto, fecha y nota; filtros por fecha, cuenta, categoría y tipo; paginación.                             |
@@ -132,7 +132,7 @@ Todas las funcionalidades listadas a continuación están implementadas en el c�
 
 - El saldo de cada cuenta se calcula a partir de sus ingresos, gastos y transferencias; no se almacena como un campo editable.
 - No se puede eliminar una cuenta con movimientos o transferencias asociadas.
-- Las transferencias solo se permiten entre cuentas de tipo efectivo, banco, billetera virtual o ahorro.
+- Las transferencias solo se permiten entre cuentas de tipo efectivo, banco o billetera virtual.
 - Las cuentas de origen y destino deben tener la misma moneda y la cuenta de origen debe tener saldo suficiente.
 
 ### Movimientos y categorías
